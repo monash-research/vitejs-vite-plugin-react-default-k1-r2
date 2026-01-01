@@ -1,0 +1,31 @@
+# The replay's "default" configuration: CodeRabbit as a repository gets it, with four changes that every replay
+# configuration shares. CHECK each key against CodeRabbit's configuration reference (docs.coderabbit.ai) before the
+# first run: they were written without access to the docs, and a wrong key is silently ignored.
+#
+# 1. Pull requests based on replay branches are reviewed automatically. Each case's base is its own snapshot
+#    branch, and by default CodeRabbit reviews only pull requests into the default branch.
+# 2. Web search is off. On a replay it could find the upstream pull request, and the review it got, by its title.
+# 3. Nothing a review learns reaches a later one. `opt_out` turns off the knowledge base features that keep data:
+#    CodeRabbit stores no learnings, applies none stored before, and relates no earlier pull request or issue to a
+#    review; code guidelines are stateless and still apply. It came in midway through round 2 (replay_prs.csv's
+#    `learnings` column says which pull requests ran with it); until then learnings, issues and pull requests were
+#    only kept within the repository, the scopes below, which stay. Each sandbox repository holds one configuration
+#    and run, so no review sees another replay of its case.
+# 4. It suggests no reviewers. The snapshots carry no upstream history or code owners, so it should find no one to
+#    suggest; this makes sure it names no one.
+reviews:
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    base_branches:
+      - "replay/.*"
+knowledge_base:
+  opt_out: true
+  web_search:
+    enabled: false
+  learnings:
+    scope: local
+  issues:
+    scope: local
+  pull_requests:
+    scope: local
